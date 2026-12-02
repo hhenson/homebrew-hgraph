@@ -5,8 +5,8 @@
 class HglAi < Formula
   desc "Coordination tooling for a mixed fleet of coding agents"
   homepage "https://github.com/hhenson/hgl-ai"
-  url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.1/hgl-ai-2026.12.1-aarch64-apple-darwin.tar.gz"
-  sha256 "2ae7ac32d6ba18330a838aed1b628dc323b4c165632c12fa819afef49e70f6a2"
+  url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.2/hgl-ai-2026.12.2-aarch64-apple-darwin.tar.gz"
+  sha256 "075fd59ccf162a5e8e8a66b12b584e832b5126d0cbee686f1ea35f89a671b131"
   license "MIT"
 
   depends_on "git"
@@ -17,12 +17,12 @@ class HglAi < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.1/hgl-ai-2026.12.1-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "814a3386c66899be8e032147bed84af2f37fce7890a57c380c86f13259cd0732"
+      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.2/hgl-ai-2026.12.2-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "fee173079e4fea948d96412ee3ba66308ce2381744a907759c2bc2a73c14a198"
     end
     on_intel do
-      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.1/hgl-ai-2026.12.1-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c2f2584f37552c6f6a043c8c6d5d8d4fbbb4f25273c2e9add1c4ca694c70c406"
+      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.2/hgl-ai-2026.12.2-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "fa17496a730c2071d22ddd1bdbb4b0b20df0d0e79cbf2791925e070f0accd6e6"
     end
   end
 
