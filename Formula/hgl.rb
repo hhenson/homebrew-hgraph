@@ -89,6 +89,6 @@ class Hgl < Formula
     HGL
     system bin/"hgl", "check", "smoke.hgl"
     assert_match "passed   executable  smoke.formula::bundled_sdk",
-                 shell_output("#{bin}/hgl test --target cpp smoke.hgl")
+                 shell_output("#{bin}/hgl test --target hgraph smoke.hgl")
   end
 end
