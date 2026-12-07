@@ -5,17 +5,17 @@ class Hgl < Formula
   desc "Compiler for the HGL language"
   homepage "https://github.com/hhenson/hgl-compiler"
   if OS.linux?
-    url "https://github.com/hhenson/hgl-compiler/releases/download/0.2.13/hgl-0.2.13-linux-x86_64.tar.gz"
-    sha256 "0d055039b3100467ddbb84216515d3f0a234ec0b66a66efee85a2ab0e59e1381"
+    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.2/hgl-2026.12.2-linux-x86_64.tar.gz"
+    sha256 "eecb199bfbfa283431949d388ac7b46b7896158405319086991787f6c315bdfb"
   else
-    url "https://github.com/hhenson/hgl-compiler/releases/download/0.2.13/hgl-0.2.13-macos-arm64.tar.gz"
-    sha256 "d711520fd005d2f8ad9d6e98dbcd0117253486bc86989bf4215c3e6f2fad8cd3"
+    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.2/hgl-2026.12.2-macos-arm64.tar.gz"
+    sha256 "9dbcfec01274973d2e1e7347b2a4846bfe993565af6d8079def725603d13c536"
   end
   license "MIT"
 
   bottle do
-    root_url "https://github.com/hhenson/hgl-compiler/releases/download/0.2.13"
-    sha256 cellar: :any, arm64_tahoe: "6e276ed87d9a6e3f9f9e1573fd871e4584f8d162c13cf2ad0f73cfa458eb7003"
+    root_url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.2"
+    sha256 cellar: :any, arm64_tahoe: "6b559b04aa4bb18291fd8480e9b67211aba2599cda42c3742ac9646d6c0784b2"
   end
 
   depends_on "cmake"
@@ -89,6 +89,6 @@ class Hgl < Formula
     HGL
     system bin/"hgl", "check", "smoke.hgl"
     assert_match "passed   executable  smoke.formula::bundled_sdk",
-                 shell_output("#{bin}/hgl test --target cpp smoke.hgl")
+                 shell_output("#{bin}/hgl test --target hgraph smoke.hgl")
   end
 end
