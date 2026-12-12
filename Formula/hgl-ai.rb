@@ -5,8 +5,8 @@
 class HglAi < Formula
   desc "Coordination tooling for a mixed fleet of coding agents"
   homepage "https://github.com/hhenson/hgl-ai"
-  url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.6/hgl-ai-2026.12.6-aarch64-apple-darwin.tar.gz"
-  sha256 "e86157a57ee67cf83ebc49e20a13c62c1eafaab0626ed4fcb12e87bc1d7db459"
+  url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.7/hgl-ai-2026.12.7-aarch64-apple-darwin.tar.gz"
+  sha256 "355f3186270ce9717dfdb7dc2ae84abc5bd874a97d9a5adfdc0046cf6b9df58c"
   license "MIT"
 
   depends_on "git"
@@ -17,12 +17,12 @@ class HglAi < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.6/hgl-ai-2026.12.6-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "671eda0274eb6711ac9cec1e93d18288f5fa2ed8b63daa85fda5e143e62c708b"
+      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.7/hgl-ai-2026.12.7-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "3cbb16c3f19ba0850844dfa5785be76634c68fcedb423f572d3cc432bd3ffe28"
     end
     on_intel do
-      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.6/hgl-ai-2026.12.6-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "b98a0605891a7c6ebb6a043828443effb6a3dae2e84b97e15e9356af0112a5bf"
+      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.7/hgl-ai-2026.12.7-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "04f66071760111a7e87cb38511c1ebc2aee42a3a1cadc09adfdcd85bd75d8cf3"
     end
   end
 
@@ -35,7 +35,7 @@ class HglAi < Formula
       On the one host that runs the hub (it installs nats-server when it is missing):
         hgl-ai server install
       On every host, the hub's too:
-        hgl-ai client install --hub nats://<hub>:4222 --token-file <token> --host <label>
+        hgl-ai client install --hub <hub-url-from-server-install> --token-file <token> --host <label>
     EOS
   end
 
