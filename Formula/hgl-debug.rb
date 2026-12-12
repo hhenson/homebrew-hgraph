@@ -4,8 +4,8 @@
 class HglDebug < Formula
   desc "Debugging libraries and symbol files for the HGL compiler's hgraph SDK"
   homepage "https://github.com/hhenson/hgl-compiler"
-  url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.2/hgl-debug-2026.12.2-macos-arm64.tar.gz"
-  sha256 "86529187ade7344dac2838fac7a90c6ba6cad881a87cb9cdd20b497daf739dde"
+  url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.3/hgl-debug-2026.12.3-macos-arm64.tar.gz"
+  sha256 "b387cdd3d785d50bdfea4bd80464f78cdf2cf792e5617f70c81e33b0804fdaa8"
   license all_of: ["MIT", "Apache-2.0"]
 
   depends_on arch: :arm64
