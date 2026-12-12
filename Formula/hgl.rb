@@ -5,18 +5,13 @@ class Hgl < Formula
   desc "Compiler for the HGL language"
   homepage "https://github.com/hhenson/hgl-compiler"
   if OS.linux?
-    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.2/hgl-2026.12.2-linux-x86_64.tar.gz"
-    sha256 "eecb199bfbfa283431949d388ac7b46b7896158405319086991787f6c315bdfb"
+    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.3/hgl-2026.12.3-linux-x86_64.tar.gz"
+    sha256 "c54eed51dac345f817e4f13383e81a71e22f241ace96245d26040c41404a0fc9"
   else
-    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.2/hgl-2026.12.2-macos-arm64.tar.gz"
-    sha256 "9dbcfec01274973d2e1e7347b2a4846bfe993565af6d8079def725603d13c536"
+    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.3/hgl-2026.12.3-macos-arm64.tar.gz"
+    sha256 "fca090800e5ac658b23ddc20ef158991ad6320d20131167c3b355c13aa6549da"
   end
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.2"
-    sha256 cellar: :any, arm64_tahoe: "6b559b04aa4bb18291fd8480e9b67211aba2599cda42c3742ac9646d6c0784b2"
-  end
 
   depends_on "cmake"
   depends_on "ninja"
