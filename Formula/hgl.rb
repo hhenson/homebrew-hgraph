@@ -5,17 +5,17 @@ class Hgl < Formula
   desc "Compiler for the HGL language"
   homepage "https://github.com/hhenson/hgl-compiler"
   if OS.linux?
-    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.6/hgl-2026.12.6-linux-x86_64.tar.gz"
-    sha256 "8d63b91a265b5566b1e07c644ea1f2505d1339cc5bfa39bea7fb9ae98548e3cd"
+    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.7/hgl-2026.12.7-linux-x86_64.tar.gz"
+    sha256 "49825e0a556fcf09266fe28f8fbccdf5ead8c7e52789ffe380d599317cfb3d12"
   else
-    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.6/hgl-2026.12.6-macos-arm64.tar.gz"
-    sha256 "e6c5c935c67a4a952cb6f05526318d0d7250e1e3930f08486999420b2a6a295b"
+    url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.7/hgl-2026.12.7-macos-arm64.tar.gz"
+    sha256 "5d789d2b08170ad98f396fcb42736051bf92786e47c690fa475f7975830cfcca"
   end
   license "MIT"
 
   bottle do
-    root_url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.6"
-    sha256 cellar: :any, arm64_tahoe: "58a05297eb8cb17c987a1dec66add48d0d5da48f5559f87d2d85e23c0a414d32"
+    root_url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.7"
+    sha256 cellar: :any, arm64_tahoe: "95001c6c1cbdae1047626d8ff286569504e38b853f685d852e88438103d21484"
   end
 
   depends_on "cmake"
