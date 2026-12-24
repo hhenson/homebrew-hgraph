@@ -13,6 +13,11 @@ class Hgl < Formula
   end
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/hhenson/hgl-compiler/releases/download/2026.12.12"
+    sha256 cellar: :any, arm64_tahoe: "fd192ac2b60b5fa9b41251882df35c35c93b3dd5a8160ae27a1e0892fcf69189"
+  end
+
   depends_on "cmake"
   depends_on "ninja"
 
