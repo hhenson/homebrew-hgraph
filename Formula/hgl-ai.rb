@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-# Installs the hgl-ai command line from its release archives.
-# Rendered by `hgl-ai gh tap formula` from packaging/hgl-ai.rb.tmpl in hhenson/hgl-ai.
+# Installs the hgl-ai command line and its units from the release archives.
+# Rendered by ci/tap-formula.sh from packaging/hgl-ai.rb.tmpl in hhenson/hgl-ai.
 class HglAi < Formula
   desc "Coordination tooling for a mixed fleet of coding agents"
   homepage "https://github.com/hhenson/hgl-ai"
-  url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.12/hgl-ai-2026.12.12-aarch64-apple-darwin.tar.gz"
-  sha256 "ffb4aa3dfee3d232bed780a1b4a817a779ec627d3a954dfdfd28d50633acb299"
+  url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.13/hgl-ai-2026.12.13-aarch64-apple-darwin.tar.gz"
+  sha256 "a35389d8d29c2caae3a7d2a28a5bd388641d1bb08563ddbf6264a170c36897f7"
   license "MIT"
 
   depends_on "git"
@@ -17,29 +17,33 @@ class HglAi < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.12/hgl-ai-2026.12.12-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "148a31e300c19e302e94c7420a94b90b2c79b97d70ab85ab6524979adf512e66"
+      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.13/hgl-ai-2026.12.13-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "6f03fa5ffbbcde47a173b7c4f7a12fb06bfa12f4fdebbca7d5835340ec725f2b"
     end
     on_intel do
-      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.12/hgl-ai-2026.12.12-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "5700b01aebc58908fafd6937909067c24a3408b1f3c3a82f5a94c7d631edb463"
+      url "https://github.com/hhenson/hgl-ai/releases/download/2026.12.13/hgl-ai-2026.12.13-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "c9a858eabb6fdbe03d15abce01b4c530386a9e148845b5e5a903e432212fffca"
     end
   end
 
   def install
-    bin.install "hgl-ai"
+    libexec.install Dir["*"]
+    # The front finds its units beside itself, and macOS names a program by the link that
+    # started it. So a script starts it, not a link.
+    bin.write_exec_script libexec/"bin/hgl-ai"
   end
 
   def caveats
     <<~EOS
-      On the one host that runs the hub (it installs nats-server when it is missing):
-        hgl-ai server install
-      On every host, the hub's too:
-        hgl-ai client install --hub <hub-url-from-server-install> --token-file <token> --host <label>
+      The programs and their unit.toml files, which `hgl-ai install stage` takes, are in
+        #{opt_libexec}/units
+      Setting up a host:
+        hgl-ai help install
     EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/hgl-ai --version")
+    assert_match "install", shell_output("#{bin}/hgl-ai help install")
   end
 end
